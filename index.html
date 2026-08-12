@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hafalan MAN 2 Lamongan</title>
+
+<!-- ====== Pengaturan agar tampil sebagai APLIKASI saat disimpan ke Layar Utama ====== -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1f4d3d">
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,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">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Hafalan MAN 2">
+<meta name="mobile-web-app-capable" content="yes">
+<style>
+  :root{
+    --hijau-tua:#1f4d3d;
+    --hijau:#2f6b52;
+    --hijau-muda:#e8f2ec;
+    --emas:#c9a04a;
+    --emas-terang:#e3c377;
+    --krem:#faf7f0;
+    --teks:#243330;
+    --abu:#6b7a76;
+    --merah:#b5443a;
+    --radius:10px;
+    --shadow:0 2px 10px rgba(31,77,61,0.08);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+    background:var(--krem);
+    color:var(--teks);
+  }
+  .app-header{
+    background:linear-gradient(120deg,var(--hijau-tua),var(--hijau));
+    color:#fff;
+    padding:18px 24px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    box-shadow:var(--shadow);
+  }
+  .app-header .brand{display:flex;align-items:center;gap:12px;}
+  .app-header .brand .mark{
+    width:42px;height:42px;
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+  }
+  .app-header .brand .mark img{width:100%;height:100%;object-fit:contain;}
+  .app-header h1{font-size:17px;margin:0;font-weight:600;letter-spacing:.2px;}
+  .app-header .sub{font-size:12px;opacity:.85;margin-top:2px;}
+  .app-header .user-box{font-size:13px;text-align:right;}
+  .app-header button.logout{
+    margin-left:14px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.4);
+    color:#fff;padding:6px 12px;border-radius:6px;cursor:pointer;font-size:12px;
+  }
+  .app-header button.logout:hover{background:rgba(255,255,255,.28);}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:24px;}
+
+  /* LOGIN */
+  .login-shell{
+    min-height:100vh;display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(circle at 20% 20%, #274f3f 0%, #17352a 60%, #102821 100%);
+    padding:20px;
+  }
+  .login-card{
+    background:var(--krem);width:100%;max-width:380px;border-radius:14px;
+    padding:32px 28px;box-shadow:0 20px 50px rgba(0,0,0,.35);
+    border-top:4px solid var(--emas);
+  }
+  .login-card .mark{
+    width:64px;height:64px;
+    display:flex;align-items:center;justify-content:center;margin:0 auto 14px;
+  }
+  .login-card .mark img{width:100%;height:100%;object-fit:contain;}
+  .login-card h2{text-align:center;margin:0 0 4px;color:var(--hijau-tua);font-size:19px;}
+  .login-card p.desc{text-align:center;color:var(--abu);font-size:13px;margin:0 0 22px;}
+  label{display:block;font-size:12.5px;font-weight:600;color:var(--hijau-tua);margin-bottom:5px;}
+  input,select,textarea{
+    width:100%;padding:10px 12px;border:1px solid #d8d2c2;border-radius:8px;
+    font-size:14px;margin-bottom:14px;background:#fff;color:var(--teks);
+  }
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--hijau);}
+  button.primary{
+    width:100%;padding:11px;background:var(--hijau-tua);color:#fff;border:none;
+    border-radius:8px;font-size:14.5px;font-weight:600;cursor:pointer;letter-spacing:.2px;
+  }
+  button.primary:hover{background:var(--hijau);}
+  .err-msg{background:#fbe9e7;color:var(--merah);padding:9px 12px;border-radius:7px;font-size:13px;margin-bottom:14px;display:none;}
+  .config-warn{
+    background:#fff6e0;border:1px solid var(--emas-terang);color:#7a5c12;
+    font-size:12px;padding:10px 12px;border-radius:8px;margin-top:16px;line-height:1.5;
+  }
+
+  /* TABS/NAV */
+  .tabs{display:flex;gap:6px;margin-bottom:20px;flex-wrap:wrap;}
+  .tab-btn{
+    padding:9px 16px;border-radius:8px;border:1px solid #d8d2c2;background:#fff;
+    color:var(--hijau-tua);font-size:13.5px;cursor:pointer;font-weight:600;
+  }
+  .tab-btn.active{background:var(--hijau-tua);color:#fff;border-color:var(--hijau-tua);}
+
+  .card{
+    background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);
+    margin-bottom:20px;border:1px solid #ece6d6;
+  }
+  .card h3{margin-top:0;color:var(--hijau-tua);font-size:16px;border-bottom:2px solid var(--hijau-muda);padding-bottom:10px;}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  @media(max-width:600px){.grid-2{grid-template-columns:1fr;}}
+
+  table{width:100%;border-collapse:collapse;font-size:13px;}
+  th,td{padding:9px 10px;border-bottom:1px solid #ece6d6;text-align:left;}
+  th{background:var(--hijau-muda);color:var(--hijau-tua);font-weight:700;position:sticky;top:0;}
+  tr:hover td{background:#faf9f4;}
+  .badge{padding:2px 9px;border-radius:20px;font-size:11px;font-weight:700;}
+  .badge.hafal{background:#e0f2e8;color:var(--hijau-tua);}
+  .badge.baca{background:#fdeecb;color:#8a5a12;}
+  .table-scroll{max-height:420px;overflow:auto;border-radius:8px;}
+  .bar-bg{background:#ece6d6;border-radius:6px;height:8px;overflow:hidden;width:100px;}
+  .bar-fill{background:var(--hijau);height:100%;}
+  .toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap;}
+  .btn-sm{padding:7px 13px;border-radius:7px;border:1px solid var(--hijau);background:#fff;color:var(--hijau-tua);font-size:12.5px;font-weight:600;cursor:pointer;}
+  .btn-sm.solid{background:var(--hijau-tua);color:#fff;}
+  .btn-sm.gold{background:var(--emas);border-color:var(--emas);color:#fff;}
+  .btn-sm.danger{border-color:var(--merah);color:var(--merah);}
+  .btn-sm:hover{opacity:.85;}
+  .muted{color:var(--abu);font-size:12.5px;}
+  .toast{
+    position:fixed;bottom:20px;right:20px;background:var(--hijau-tua);color:#fff;
+    padding:12px 18px;border-radius:8px;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.2);
+    display:none;z-index:99;
+  }
+  .toast.error{background:var(--merah);}
+  .loading{text-align:center;padding:30px;color:var(--abu);font-size:13px;}
+  .guru-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #ece6d6;}
+  .pill{background:var(--hijau-muda);color:var(--hijau-tua);padding:2px 8px;border-radius:12px;font-size:11px;margin-right:4px;}
+</style>
+</head>
+<body>
+
+<div id="root"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   KONFIGURASI — WAJIB DIISI SETELAH DEPLOY GOOGLE APPS SCRIPT
+   ========================================================= */
+const CONFIG = {
+  API_URL: "https://script.google.com/macros/s/AKfycbzIjcWGZ-qQ7VDvvdQxcJRUOpGGtfB1ZUmHj0bbxk3oUI_p24m79mDElo5Xtsa7cBraZw/exec"
+};
+
+/* ---------------- STATE ---------------- */
+let STATE = {
+  user: null,
+  siswa: [], kelas: [], surat: [], guruList: [],
+  activeTab: 'input',
+  selectedKelasRekap: null,
+};
+
+/* ---------------- API HELPERS ---------------- */
+async function apiGet(action, params={}){
+  const url = new URL(CONFIG.API_URL);
+  url.searchParams.set('action', action);
+  Object.keys(params).forEach(k=>url.searchParams.set(k, params[k] ?? ''));
+  const res = await fetch(url.toString());
+  return res.json();
+}
+// Catatan: sengaja pakai GET untuk SEMUA aksi (termasuk simpan/ubah/hapus data).
+// Apps Script Web App mengubah POST menjadi GET saat redirect internal dan
+// membuang isi body-nya, jadi GET dengan query string jauh lebih stabil di sini.
+async function apiPost(action, body={}){
+  return apiGet(action, body);
+}
+
+function toast(msg, isError=false){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast' + (isError ? ' error':'');
+  t.style.display = 'block';
+  setTimeout(()=>t.style.display='none', 3200);
+}
+
+/* ---------------- RENDER ROOT ---------------- */
+function render(){
+  const root = document.getElementById('root');
+  if (CONFIG.API_URL.includes('TEMPEL_URL')) {
+    root.innerHTML = configWarningScreen();
+    return;
+  }
+  if (!STATE.user) {
+    root.innerHTML = loginScreen();
+    attachLoginEvents();
+    return;
+  }
+  root.innerHTML = appScreen();
+  attachAppEvents();
+}
+
+function configWarningScreen(){
+  return `
+  <div class="login-shell">
+    <div class="login-card" style="max-width:460px;">
+      <div class="mark">⚠</div>
+      <h2>Belum Terhubung ke Database</h2>
+      <p class="desc">URL Google Apps Script belum diisi.</p>
+      <div class="config-warn">
+        Buka file <b>index.html</b>, cari baris <code>API_URL</code> di bagian atas kode,
+        lalu ganti dengan URL Web App hasil deploy Google Apps Script Anda
+        (lihat <b>PANDUAN_SETUP.md</b> untuk langkah lengkapnya).
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ---------------- LOGIN ---------------- */
+function loginScreen(){
+  return `
+  <div class="login-shell">
+    <div class="login-card">
+      <div class="mark"><img src="icon-192.png" alt="Logo MAN 2 Lamongan"></div>
+      <h2>Rekap Hafalan Juz Amma</h2>
+      <p class="desc">MAN 2 Lamongan — Masuk dengan akun guru / admin</p>
+      <div class="err-msg" id="loginErr"></div>
+      <label>Username</label>
+      <input id="loginUser" placeholder="cth: admin" autocomplete="username">
+      <label>Password</label>
+      <input id="loginPass" type="password" placeholder="••••••••" autocomplete="current-password">
+      <button class="primary" id="btnLogin">Masuk</button>
+    </div>
+  </div>`;
+}
+
+function attachLoginEvents(){
+  const btn = document.getElementById('btnLogin');
+  const doLogin = async ()=>{
+    const username = document.getElementById('loginUser').value.trim();
+    const password = document.getElementById('loginPass').value.trim();
+    const errBox = document.getElementById('loginErr');
+    errBox.style.display='none';
+    if(!username || !password){
+      errBox.textContent = 'Username dan password wajib diisi.';
+      errBox.style.display='block';
+      return;
+    }
+    btn.textContent = 'Memeriksa...'; btn.disabled = true;
+    try{
+      const res = await apiPost('login', {username, password});
+      if(!res.ok){
+        errBox.textContent = res.error || 'Login gagal.';
+        errBox.style.display='block';
+      } else {
+        STATE.user = res.user;
+        await loadInitData();
+        STATE.activeTab = STATE.user.isAdmin ? 'guru' : 'input';
+        render();
+      }
+    }catch(e){
+      errBox.textContent = 'Tidak bisa terhubung ke server. Periksa URL Apps Script & koneksi internet.';
+      errBox.style.display='block';
+    }
+    btn.textContent = 'Masuk'; btn.disabled = false;
+  };
+  btn.addEventListener('click', doLogin);
+  document.getElementById('loginPass').addEventListener('keydown', e=>{ if(e.key==='Enter') doLogin(); });
+}
+
+async function loadInitData(){
+  const res = await apiGet('getInitData');
+  if(res.ok){
+    STATE.siswa = res.siswa;
+    STATE.kelas = res.kelas;
+    STATE.surat = res.surat;
+    STATE.guruList = res.guru;
+  }
+}
+
+/* ---------------- APP SHELL ---------------- */
+function appScreen(){
+  const u = STATE.user;
+  const tabs = u.isAdmin
+    ? [['guru','Kelola Guru'],['rekap','Rekap per Kelas'],['input','Input Hafalan'],['riwayat','Riwayat']]
+    : [['input','Input Hafalan'],['riwayat','Riwayat'],['rekap','Rekap per Kelas']];
+
+  return `
+  <div class="app-header">
+    <div class="brand">
+      <div class="mark"><img src="icon-192.png" alt="Logo MAN 2 Lamongan"></div>
+      <div>
+        <h1>Rekap Hafalan Juz Amma</h1>
+        <div class="sub">MAN 2 Lamongan · ${u.isAdmin ? 'Panel Administrator' : 'Panel Guru Tahfidz'}</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;">
+      <div class="user-box">
+        <div><b>${u.namaGuru}</b></div>
+        <div class="muted">${u.isAdmin ? 'Administrator' : (u.kelasDiampu.join(', ')||'-')}</div>
+      </div>
+      <button class="logout" id="btnLogout">Keluar</button>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="tabs">
+      ${tabs.map(([id,label])=>`<button class="tab-btn ${STATE.activeTab===id?'active':''}" data-tab="${id}">${label}</button>`).join('')}
+    </div>
+    <div id="tabContent">${renderTab()}</div>
+  </div>`;
+}
+
+function renderTab(){
+  switch(STATE.activeTab){
+    case 'input': return tabInputHafalan();
+    case 'riwayat': return tabRiwayat();
+    case 'rekap': return tabRekap();
+    case 'guru': return tabKelolaGuru();
+    default: return '';
+  }
+}
+
+function attachAppEvents(){
+  document.getElementById('btnLogout').addEventListener('click', ()=>{
+    STATE.user = null; render();
+  });
+  document.querySelectorAll('.tab-btn').forEach(b=>{
+    b.addEventListener('click', ()=>{ STATE.activeTab = b.dataset.tab; render(); });
+  });
+  if(STATE.activeTab==='input') attachInputEvents();
+  if(STATE.activeTab==='riwayat') attachRiwayatEvents();
+  if(STATE.activeTab==='rekap') attachRekapEvents();
+  if(STATE.activeTab==='guru') attachGuruEvents();
+}
+
+/* ---------------- KELAS YANG BOLEH DIAKSES ---------------- */
+function kelasAccessible(){
+  if(STATE.user.isAdmin) return STATE.kelas.map(k=>k['Nama Kelas']);
+  return STATE.user.kelasDiampu;
+}
+
+/* ---------------- TAB: INPUT HAFALAN ---------------- */
+function tabInputHafalan(){
+  const kelasOpt = kelasAccessible().map(k=>`<option value="${k}">${k}</option>`).join('');
+  const suratOpt = STATE.surat.map(s=>`<option value="${s['Nama Surat']}">${s['Nama Surat']}</option>`).join('');
+  return `
+  <div class="card">
+    <h3>Input Setoran Hafalan</h3>
+    <div class="grid-2">
+      <div>
+        <label>Kelas</label>
+        <select id="fKelas">${kelasOpt}</select>
+      </div>
+      <div>
+        <label>Tanggal</label>
+        <input type="date" id="fTanggal" value="${new Date().toISOString().slice(0,10)}">
+      </div>
+    </div>
+    <label>Nama Siswa</label>
+    <select id="fSiswa"><option value="">Pilih kelas dahulu...</option></select>
+    <div class="grid-2">
+      <div>
+        <label>Surat</label>
+        <select id="fSurat">${suratOpt}</select>
+      </div>
+      <div>
+        <label>Status</label>
+        <select id="fStatus">
+          <option value="Hafal">Hafal</option>
+          <option value="Baca">Baca (belum hafal)</option>
+        </select>
+      </div>
+    </div>
+    <label>Catatan (opsional)</label>
+    <textarea id="fCatatan" rows="2" placeholder="cth: lancar, perlu diulang di ayat 5..."></textarea>
+    <button class="primary" id="btnSimpanHafalan">Simpan Setoran</button>
+  </div>`;
+}
+
+function attachInputEvents(){
+  const kelasSel = document.getElementById('fKelas');
+  const siswaSel = document.getElementById('fSiswa');
+  const fillSiswa = ()=>{
+    const k = kelasSel.value;
+    const list = STATE.siswa.filter(s=>s.Kelas===k);
+    siswaSel.innerHTML = list.map(s=>`<option value="${s['Nama Siswa']}">${s['Nama Siswa']}</option>`).join('') || '<option value="">Tidak ada siswa</option>';
+  };
+  kelasSel.addEventListener('change', fillSiswa);
+  fillSiswa();
+
+  document.getElementById('btnSimpanHafalan').addEventListener('click', async (e)=>{
+    const btn = e.target;
+    const payload = {
+      kelas: kelasSel.value,
+      namaSiswa: siswaSel.value,
+      tanggal: document.getElementById('fTanggal').value,
+      surat: document.getElementById('fSurat').value,
+      status: document.getElementById('fStatus').value,
+      catatan: document.getElementById('fCatatan').value,
+      guru: STATE.user.namaGuru
+    };
+    if(!payload.namaSiswa){ toast('Pilih siswa terlebih dahulu.', true); return; }
+    btn.disabled = true; btn.textContent = 'Menyimpan...';
+    try{
+      const res = await apiPost('addHafalan', payload);
+      if(res.ok){ toast('Setoran hafalan tersimpan.'); document.getElementById('fCatatan').value=''; }
+      else toast(res.error || 'Gagal menyimpan.', true);
+    }catch(e){ toast('Gagal terhubung ke server.', true); }
+    btn.disabled = false; btn.textContent = 'Simpan Setoran';
+  });
+}
+
+/* ---------------- TAB: RIWAYAT ---------------- */
+function tabRiwayat(){
+  const kelasOpt = kelasAccessible().map(k=>`<option value="${k}">${k}</option>`).join('');
+  return `
+  <div class="card">
+    <div class="toolbar">
+      <h3 style="border:none;margin:0;padding:0;">Riwayat Setoran</h3>
+      <select id="rwKelas" style="width:180px;margin:0;">${kelasOpt}</select>
+    </div>
+    <div id="rwTableWrap" class="loading">Memuat data...</div>
+  </div>`;
+}
+
+function attachRiwayatEvents(){
+  const sel = document.getElementById('rwKelas');
+  const load = async ()=>{
+    const wrap = document.getElementById('rwTableWrap');
+    wrap.innerHTML = '<div class="loading">Memuat data...</div>';
+    const res = await apiGet('getHafalanByKelas', {kelas: sel.value});
+    if(!res.ok){ wrap.innerHTML = '<div class="loading">Gagal memuat data.</div>'; return; }
+    const rows = res.data.slice().sort((a,b)=> new Date(b.Tanggal)-new Date(a.Tanggal));
+    if(!rows.length){ wrap.innerHTML = '<div class="loading">Belum ada data setoran untuk kelas ini.</div>'; return; }
+    wrap.innerHTML = `
+      <div class="table-scroll"><table>
+        <thead><tr><th>Tanggal</th><th>Nama Siswa</th><th>Surat</th><th>Status</th><th>Guru</th><th>Catatan</th></tr></thead>
+        <tbody>
+        ${rows.map(r=>`<tr>
+          <td>${r.Tanggal}</td><td>${r['Nama Siswa']}</td><td>${r.Surat}</td>
+          <td><span class="badge ${r['Status (Hafak/Baca)']==='Hafal'?'hafal':'baca'}">${r['Status (Hafak/Baca)']}</span></td>
+          <td>${r.Guru||''}</td><td>${r.Catatan||''}</td>
+        </tr>`).join('')}
+        </tbody>
+      </table></div>`;
+  };
+  sel.addEventListener('change', load);
+  load();
+}
+
+/* ---------------- TAB: REKAP PER KELAS ---------------- */
+function tabRekap(){
+  const kelasOpt = kelasAccessible().map(k=>`<option value="${k}">${k}</option>`).join('');
+  return `
+  <div class="card">
+    <div class="toolbar">
+      <h3 style="border:none;margin:0;padding:0;">Rekap Hafalan per Kelas</h3>
+      <div style="display:flex;gap:8px;">
+        <select id="rkKelas" style="width:160px;margin:0;">${kelasOpt}</select>
+        <button class="btn-sm gold" id="btnDownloadCsv">⬇ Download CSV</button>
+      </div>
+    </div>
+    <p class="muted">Persentase dihitung dari total ${STATE.surat.length} surat Juz Amma yang berstatus "Hafal".</p>
+    <div id="rkTableWrap" class="loading">Memuat data...</div>
+  </div>`;
+}
+
+let LAST_REKAP = [];
+function attachRekapEvents(){
+  const sel = document.getElementById('rkKelas');
+  const load = async ()=>{
+    const wrap = document.getElementById('rkTableWrap');
+    wrap.innerHTML = '<div class="loading">Memuat data...</div>';
+    const res = await apiGet('getRekapKelas', {kelas: sel.value});
+    if(!res.ok){ wrap.innerHTML = '<div class="loading">Gagal memuat data.</div>'; return; }
+    LAST_REKAP = res.data.slice().sort((a,b)=> b.jumlahHafal - a.jumlahHafal);
+    if(!LAST_REKAP.length){ wrap.innerHTML = '<div class="loading">Tidak ada siswa pada kelas ini.</div>'; return; }
+    wrap.innerHTML = `
+      <div class="table-scroll"><table>
+        <thead><tr><th>#</th><th>Nama Siswa</th><th>Jml Hafal</th><th>Progres</th><th>Terakhir Setor</th><th>Surat Terakhir</th></tr></thead>
+        <tbody>
+        ${LAST_REKAP.map((r,i)=>`<tr>
+          <td>${i+1}</td><td>${r.namaSiswa}</td><td>${r.jumlahHafal}/${r.totalSurat}</td>
+          <td><div style="display:flex;align-items:center;gap:8px;">
+                <div class="bar-bg"><div class="bar-fill" style="width:${r.persen}%"></div></div>
+                <span class="muted">${r.persen}%</span></div></td>
+          <td>${r.terakhirSetor}</td><td>${r.suratTerakhir}</td>
+        </tr>`).join('')}
+        </tbody>
+      </table></div>`;
+  };
+  sel.addEventListener('change', load);
+  load();
+
+  document.getElementById('btnDownloadCsv').addEventListener('click', ()=>{
+    if(!LAST_REKAP.length){ toast('Tidak ada data untuk diunduh.', true); return; }
+    const kelas = sel.value;
+    const header = ['No','Nama Siswa','Kelas','Jumlah Hafal','Total Surat','Persentase (%)','Terakhir Setor','Surat Terakhir','Daftar Surat Hafal'];
+    const lines = [header.join(',')];
+    LAST_REKAP.forEach((r,i)=>{
+      const row = [
+        i+1, csvSafe(r.namaSiswa), r.kelas, r.jumlahHafal, r.totalSurat, r.persen,
+        r.terakhirSetor, csvSafe(r.suratTerakhir), csvSafe(r.daftarSurat)
+      ];
+      lines.push(row.join(','));
+    });
+    const blob = new Blob(["\ufeff"+lines.join('\n')], {type:'text/csv;charset=utf-8;'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = `Rekap_Hafalan_${kelas}.csv`;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  });
+}
+function csvSafe(v){
+  v = (v===undefined||v===null) ? '' : String(v);
+  if(v.includes(',') || v.includes('"') || v.includes('\n')){
+    v = '"' + v.replace(/"/g,'""') + '"';
+  }
+  return v;
+}
+
+/* ---------------- TAB: KELOLA GURU (ADMIN) ---------------- */
+function tabKelolaGuru(){
+  const rows = STATE.guruList.filter(g=>!g.isAdmin);
+  return `
+  <div class="card">
+    <h3>Tambah Guru Baru</h3>
+    <div class="grid-2">
+      <div>
+        <label>Username</label>
+        <input id="gUser" placeholder="cth: Hid3">
+      </div>
+      <div>
+        <label>Password</label>
+        <input id="gPass" placeholder="cth: 123456">
+      </div>
+    </div>
+    <div class="grid-2">
+      <div>
+        <label>Nama Guru</label>
+        <input id="gNama" placeholder="cth: Aris Hidayatulloh">
+      </div>
+      <div>
+        <label>Kelas Diampu (pisahkan koma)</label>
+        <input id="gKelas" placeholder="cth: XII-1, XII-2">
+      </div>
+    </div>
+    <button class="primary" id="btnTambahGuru">Tambah Guru</button>
+  </div>
+  <div class="card">
+    <h3>Daftar Guru (${rows.length})</h3>
+    <div id="guruListWrap">
+      ${rows.map(g=>`
+        <div class="guru-row" data-username="${g.username}">
+          <div>
+            <b>${g.namaGuru}</b> <span class="muted">(${g.username})</span><br>
+            ${String(g.kelasDiampu||'').split(',').filter(x=>x.trim()).map(k=>`<span class="pill">${k.trim()}</span>`).join('')}
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn-sm resetpass">Reset Password</button>
+            <button class="btn-sm danger hapus">Hapus</button>
+          </div>
+        </div>`).join('') || '<p class="muted">Belum ada guru selain admin.</p>'}
+    </div>
+  </div>`;
+}
+
+function attachGuruEvents(){
+  document.getElementById('btnTambahGuru').addEventListener('click', async (e)=>{
+    const btn = e.target;
+    const payload = {
+      username: document.getElementById('gUser').value.trim(),
+      password: document.getElementById('gPass').value.trim(),
+      namaGuru: document.getElementById('gNama').value.trim(),
+      kelasDiampu: document.getElementById('gKelas').value.trim()
+    };
+    if(!payload.username || !payload.password || !payload.namaGuru){
+      toast('Username, password, dan nama guru wajib diisi.', true); return;
+    }
+    btn.disabled = true;
+    try{
+      const res = await apiPost('addGuru', payload);
+      if(res.ok){ toast('Guru berhasil ditambahkan.'); await loadInitData(); render(); }
+      else toast(res.error || 'Gagal menambah guru.', true);
+    }catch(e){ toast('Gagal terhubung ke server.', true); }
+    btn.disabled = false;
+  });
+
+  document.querySelectorAll('.guru-row .resetpass').forEach(btn=>{
+    btn.addEventListener('click', async ()=>{
+      const username = btn.closest('.guru-row').dataset.username;
+      const newPass = prompt('Masukkan password baru untuk ' + username + ':');
+      if(!newPass) return;
+      const res = await apiPost('updateGuru', {username, password:newPass});
+      if(res.ok) toast('Password diperbarui.'); else toast(res.error||'Gagal.', true);
+    });
+  });
+  document.querySelectorAll('.guru-row .hapus').forEach(btn=>{
+    btn.addEventListener('click', async ()=>{
+      const username = btn.closest('.guru-row').dataset.username;
+      if(!confirm('Hapus guru ' + username + '?')) return;
+      const res = await apiPost('deleteGuru', {username});
+      if(res.ok){ toast('Guru dihapus.'); await loadInitData(); render(); }
+      else toast(res.error||'Gagal.', true);
+    });
+  });
+}
+
+/* ---------------- START ---------------- */
+render();
+</script>
+</body>
+</html>
