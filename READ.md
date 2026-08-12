@@ -1,0 +1,1 @@
+[Buka Aplikasi Web](https://script.google.com/macros/s/AKfycbzIjcWGZ-qQ7VDvvdQxcJRUOpGGtfB1ZUmHj0bbxk3oUI_p24m79mDElo5Xtsa7cBraZw/exec)
