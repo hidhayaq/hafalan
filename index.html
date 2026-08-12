@@ -5,34 +5,48 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MAN 2 Lamongan</title>
 
-  <!-- Favicon untuk Tab Browser -->
-  <link rel="icon" type="image/png" href="icon.png">
-  <link rel="apple-touch-icon" href="icon.png">
+  <!-- Favicon Browser -->
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
-  <!-- Link ke Manifest PWA -->
+  <!-- Manifest PWA -->
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#0288d1">
 
+  <!-- Redirect Otomatis -->
+  <meta http-equiv="refresh" content="0; url=https://script.google.com/macros/s/AKfycbzIjcWGZ-qQ7VDvvdQxcJRUOpGGtfB1ZUmHj0bbxk3oUI_p24m79mDElo5Xtsa7cBraZw/exec">
+  <script>
+    window.location.href = "https://script.google.com/macros/s/AKfycbzIjcWGZ-qQ7VDvvdQxcJRUOpGGtfB1ZUmHj0bbxk3oUI_p24m79mDElo5Xtsa7cBraZw/exec";
+  </script>
+
   <style>
-    body, html {
+    body {
+      font-family: sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
       margin: 0;
-      padding: 0;
-      height: 100%;
-      overflow: hidden;
+      background-color: #f4f6f9;
+      text-align: center;
     }
-    iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
+    .loader-box {
+      padding: 20px;
+    }
+    a {
+      color: #0288d1;
+      font-weight: bold;
     }
   </style>
 </head>
 <body>
 
-  <!-- Menggunakan Iframe agar aplikasi Apps Script terbuka langsung di dalam halaman -->
-  <iframe src="https://script.google.com/macros/s/AKfycbzIjcWGZ-qQ7VDvvdQxcJRUOpGGtfB1ZUmHj0bbxk3oUI_p24m79mDElo5Xtsa7cBraZw/exec"></iframe>
+  <div class="loader-box">
+    <p>Mengarahkan ke aplikasi MAN 2 Lamongan...</p>
+    <p>Jika tidak berpindah otomatis, <a href="https://script.google.com/macros/s/AKfycbzIjcWGZ-qQ7VDvvdQxcJRUOpGGtfB1ZUmHj0bbxk3oUI_p24m79mDElo5Xtsa7cBraZw/exec">klik di sini</a>.</p>
+  </div>
 
-  <!-- Registrasi Service Worker untuk Fitur Install PWA -->
+  <!-- Registrasi Service Worker PWA -->
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
