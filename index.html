@@ -1,33 +1,75 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <base target="_top">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>MAN 2 Lamongan</title>
 
-  <!-- Favicon -->
+  <!-- Favicon & PWA Icons -->
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-
-  <!-- Manifest PWA -->
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#0288d1">
+  <meta name="theme-color" content="#0d5c3d">
 
-  <!-- Pengalihan Otomatis -->
-  <meta http-equiv="refresh" content="0; url=https://script.google.com/macros/s/AKfycbzIjcWGZ-qQ7VDvvdQxcJRUOpGGtfB1ZUmHj0bbxk3oUI_p24m79mDElo5Xtsa7cBraZw/exec">
+  <!-- Meta Redirect ke Link Apps Script Baru -->
+  <meta http-equiv="refresh" content="0; url=https://script.google.com/macros/s/AKfycbwVT7MAZm0b3KFtiKBRoIkvQglIPP2O1F-Bqc46aJtPfwHlFw0Dscsht7qAWRghFMwrxQ/exec">
+
+  <!-- Script Redirect Instant -->
   <script>
-    // Backup redirect via JavaScript jika meta refresh lambat
-    window.location.href = "https://script.google.com/macros/s/AKfycbzIjcWGZ-qQ7VDvvdQxcJRUOpGGtfB1ZUmHj0bbxk3oUI_p24m79mDElo5Xtsa7cBraZw/exec";
+    window.location.href = "https://script.google.com/macros/s/AKfycbwVT7MAZm0b3KFtiKBRoIkvQglIPP2O1F-Bqc46aJtPfwHlFw0Dscsht7qAWRghFMwrxQ/exec";
   </script>
+
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #0d5c3d 0%, #1b8a4f 55%, #ffc72c 130%);
+      font-family: 'Segoe UI', Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #ffffff;
+      text-align: center;
+    }
+    .loading-box {
+      padding: 24px;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(8px);
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      max-width: 320px;
+      width: 90%;
+    }
+    .loading-box img {
+      width: 70px;
+      height: 70px;
+      margin-bottom: 12px;
+    }
+    .loading-box p {
+      margin: 8px 0;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .loading-box a {
+      color: #ffe27a;
+      text-decoration: underline;
+      font-weight: bold;
+    }
+  </style>
 </head>
 <body>
-  <div style="display: flex; justify-content: center; align-items: center; height: 100vh; font-family: sans-serif;">
-    <p>Mengarahkan ke aplikasi... Jika tidak berpindah, 
-       <a href="https://script.google.com/macros/s/AKfycbzIjcWGZ-qQ7VDvvdQxcJRUOpGGtfB1ZUmHj0bbxk3oUI_p24m79mDElo5Xtsa7cBraZw/exec">klik di sini</a>.
-    </p>
+
+  <div class="loading-box">
+    <img src="icon-192.png" alt="Logo MAN 2 Lamongan">
+    <p>Mengarahkan ke Aplikasi...</p>
+    <p style="font-size: 11px; opacity: 0.8;">Jika tidak berpindah otomatis, <a href="https://script.google.com/macros/s/AKfycbwVT7MAZm0b3KFtiKBRoIkvQglIPP2O1F-Bqc46aJtPfwHlFw0Dscsht7qAWRghFMwrxQ/exec">klik di sini</a>.</p>
   </div>
 
-  <!-- Registrasi Service Worker (Penting untuk Fitur Install PWA) -->
+  <!-- Register Service Worker untuk PWA -->
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
